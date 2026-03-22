@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ride or Die Collective — V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sanchez:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --salmon: #FFAEAE;
+      --salmon-dark: #e89090;
+      --salmon-light: #ffd0d0;
+      --black: #0d0d0d;
+      --black2: #1a1a1a;
+      --white: #FFFFFF;
+      --offwhite: #f9f7f5;
+      --muted: #888888;
+      --border: #e8e8e8;
+      --font-serif: 'Sanchez', Georgia, serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* ── ANNOUNCEMENT ── */
+    .announcement {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 0.65rem 2rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+    .announcement a {
+      color: var(--salmon);
+      text-decoration: underline;
+      margin-left: 0.5rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--salmon);
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--salmon-dark);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.6; }
+
+    .nav-icons {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .nav-icon {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-icon:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 88px);
+      background: var(--offwhite);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5rem 6rem 5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 2px;
+      background: var(--salmon-dark);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 6vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--salmon-dark);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #555;
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 1rem; }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      border: 2px solid var(--black);
+      padding: 0.85rem 2.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 0;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--salmon-dark); border-color: var(--salmon-dark); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border: 2px solid var(--black);
+      padding: 0.85rem 2.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 0;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+
+    .btn-salmon {
+      background: var(--salmon);
+      color: var(--black);
+      border: 2px solid var(--salmon);
+      padding: 0.85rem 2.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 0;
+      transition: background 0.2s, border-color 0.2s;
+      display: inline-block;
+    }
+    .btn-salmon:hover { background: var(--salmon-dark); border-color: var(--salmon-dark); }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual-inner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+      background: var(--border);
+    }
+    .hero-img {
+      background: #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.3);
+    }
+    .hero-img-tag {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: var(--salmon);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--black);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .stat-cell {
+      padding: 2.5rem 1rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      color: var(--salmon);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── SECTION UTILITIES ── */
+    .section { padding: 6rem 5rem; }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--salmon-dark);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--salmon);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--salmon-dark); }
+    .section-sub {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.75;
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      background: var(--offwhite);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-label {
+      font-size: 0.65rem;
+      color: rgba(0,0,0,0.25);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .about-accent-box {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 100px; height: 100px;
+      background: var(--salmon);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .accent-box-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .accent-box-text {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-top: 0.2rem;
+    }
+    .about-values {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .value-row {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .value-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .value-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--salmon);
+      line-height: 1;
+      min-width: 2rem;
+    }
+    .value-body h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .value-body p {
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ── EVENTS ── */
+    .events { background: var(--offwhite); }
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .event-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    .event-img {
+      aspect-ratio: 16/9;
+      background: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .event-img-label {
+      font-size: 0.65rem;
+      color: rgba(0,0,0,0.3);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .event-type-tag {
+      position: absolute;
+      top: 0; left: 0;
+      background: var(--salmon);
+      color: var(--black);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+    }
+    .event-body { padding: 1.5rem; flex: 1; }
+    .event-date {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--salmon-dark);
+      margin-bottom: 0.6rem;
+    }
+    .event-name {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.7rem;
+    }
+    .event-desc {
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+    .event-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.72rem;
+      color: #888;
+    }
+
+    /* ── JOIN ── */
+    .join {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .join-steps {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .join-step {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem;
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .join-step:last-child { border-bottom: none; }
+    .step-num {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--salmon);
+      line-height: 1;
+    }
+    .step-body h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      margin-top: 0.4rem;
+    }
+    .step-body p {
+      font-size: 0.85rem;
+      color: #777;
+      line-height: 1.6;
+    }
+    .join-form {
+      background: var(--offwhite);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+    .join-form h3 {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .join-form .form-sub {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--salmon-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ── SPONSORS ── */
+    .sponsors { background: var(--offwhite); text-align: center; }
+    .sponsors .section-sub { margin: 0 auto 3rem; }
+    .sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .sponsor-slot {
+      background: var(--white);
+      aspect-ratio: 2/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .sponsor-slot:hover { background: var(--salmon-light); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--black);
+      padding: 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .newsletter .section-eyebrow { color: rgba(255,174,174,0.6); }
+    .newsletter .section-eyebrow::before { background: rgba(255,174,174,0.4); }
+    .newsletter .section-title { color: var(--white); }
+    .newsletter .section-sub { color: rgba(255,255,255,0.5); }
+
+    .newsletter-form { display: flex; flex-direction: column; gap: 0.8rem; }
+    .newsletter-form input {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 1rem 1.2rem;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form input:focus { border-color: var(--salmon); }
+    .newsletter-form button {
+      background: var(--salmon);
+      color: var(--black);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: var(--salmon-dark); }
+    .newsletter-note {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 4rem 5rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+    .footer-brand .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 1.5rem;
+    }
+    .social-row { display: flex; gap: 0.6rem; }
+    .social-pill {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.4rem 0.8rem;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-pill:hover { border-color: var(--salmon); color: var(--black); background: var(--salmon); }
+    .footer-col h5 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--salmon); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+    .footer-bottom a { color: var(--salmon); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 2rem; }
+      .section { padding: 4rem 2rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-content { padding: 4rem 2rem; }
+      .about, .join, .newsletter { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .sponsors-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .newsletter { padding: 4rem 2rem; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .events-grid { grid-template-columns: 1fr; }
+      .sponsors-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 3rem 2rem 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 3.2rem; }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 5rem;
+    }
+
+    /* feature callout strip */
+    .callout-strip {
+      background: var(--salmon-light);
+      padding: 1.5rem 5rem;
+      display: flex;
+      justify-content: center;
+      gap: 5rem;
+      align-items: center;
+      border-top: 1px solid var(--salmon);
+      border-bottom: 1px solid var(--salmon);
+    }
+    .callout-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--black);
+    }
+    .callout-dot {
+      width: 8px; height: 8px;
+      background: var(--salmon-dark);
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announcement">
+  2026 Team Applications are now open — spots are limited.
+  <a href="#">Apply Today →</a>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#">Ride or Die Collective</a>
+  <ul class="nav-links">
+    <li><a href="#events">Rides &amp; Events</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#sponsors">Sponsors</a></li>
+    <li><a href="#join">Join the Team</a></li>
+  </ul>
+  <div class="nav-icons">
+    <a class="nav-icon" href="#">IG</a>
+    <a class="nav-icon" href="#">FB</a>
+    <a class="nav-icon" href="#">Strava</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Boulder, Colorado · Est. 2018</p>
+    <h1 class="hero-title">
+      Ride<br/>
+      <em>Or</em><br/>
+      Die.
+    </h1>
+    <p class="hero-sub">
+      A community-first cycling collective built on grit, joy, and the belief that the best rides are always done together. All levels, all vibes.
+    </p>
+    <div class="hero-actions">
+      <a href="#events" class="btn-primary">See Upcoming Rides</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="hero-img">
+        <span class="hero-img-label">Photo Placeholder</span>
+        <span class="hero-img-tag">Group Ride</span>
+      </div>
+      <div class="hero-img">
+        <span class="hero-img-label">Photo Placeholder</span>
+        <span class="hero-img-tag">Race Day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Callout strip -->
+<div class="callout-strip">
+  <div class="callout-item"><div class="callout-dot"></div>Weekly Group Rides</div>
+  <div class="callout-item"><div class="callout-dot"></div>Competitive Race Team</div>
+  <div class="callout-item"><div class="callout-dot"></div>200+ Members</div>
+  <div class="callout-item"><div class="callout-dot"></div>Sponsor Discounts</div>
+  <div class="callout-item"><div class="callout-dot"></div>Boulder, CO Based</div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat-cell">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Members</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">150+</div>
+    <div class="stat-label">Rides / Year</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Years Strong</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">12+</div>
+    <div class="stat-label">Sponsors</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Rad Vibes</div>
+  </div>
+</div>
+
+<!-- About -->
+<section class="about section" id="about">
+  <div class="about-img-wrap">
+    <div class="about-img">
+      <span class="about-img-label">Photo Placeholder</span>
+      <div class="about-accent-box">
+        <div class="accent-box-num">RDC</div>
+        <div class="accent-box-text">Since 2018</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="section-eyebrow">Who We Are</p>
+    <h2 class="section-title">Built for Riders,<br/><em>By Riders.</em></h2>
+    <p class="section-sub">
+      Ride or Die Collective was born out of a simple idea — cycling is better together. We're an inclusive community based in Boulder, CO, welcoming riders of every background, fitness level, and discipline.
+    </p>
+    <div class="about-values">
+      <div class="value-row">
+        <div class="value-num">01</div>
+        <div class="value-body">
+          <h4>Community First</h4>
+          <p>We ride together, support each other, and leave no rider behind. The collective is always stronger than the individual.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num">02</div>
+        <div class="value-body">
+          <h4>Race Team Excellence</h4>
+          <p>Our competitive squad trains hard and represents RDC at regional and national events throughout the season.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="value-num">03</div>
+        <div class="value-body">
+          <h4>Colorado Roots</h4>
+          <p>From Boulder's canyon roads to the high country, we know these routes — and we'll show you the best ones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Events -->
+<section class="events section" id="events">
+  <div class="events-header">
+    <div>
+      <p class="section-eyebrow">What's Coming Up</p>
+      <h2 class="section-title">Rides &amp; Events</h2>
+    </div>
+    <a href="#" class="btn-outline">View Full Calendar</a>
+  </div>
+  <div class="events-grid">
+
+    <div class="event-card">
+      <div class="event-img">
+        <span class="event-type-tag">Group Ride</span>
+        <span class="event-img-label">Photo Placeholder</span>
+      </div>
+      <div class="event-body">
+        <div class="event-date">Sat, April 5, 2026 · 7:00 AM</div>
+        <div class="event-name">Saturday Morning Social Ride</div>
+        <p class="event-desc">Our classic weekly group ride. All levels welcome — pace groups form at the trailhead. Coffee &amp; smiles after.</p>
+      </div>
+      <div class="event-footer">
+        <span>📍 Boulder, CO</span>
+        <span>🚴 All Levels</span>
+        <span>~35 mi</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-img">
+        <span class="event-type-tag">Race</span>
+        <span class="event-img-label">Photo Placeholder</span>
+      </div>
+      <div class="event-body">
+        <div class="event-date">Sun, April 20, 2026 · 8:00 AM</div>
+        <div class="event-name">Spring Crit Series — Race 1</div>
+        <p class="event-desc">Kick off the 2026 crit season with our first race. RDC kit required. Registration opens two weeks prior.</p>
+      </div>
+      <div class="event-footer">
+        <span>📍 Denver, CO</span>
+        <span>🏁 Cat 1–5</span>
+        <span>~25 mi</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-img">
+        <span class="event-type-tag">Climbing</span>
+        <span class="event-img-label">Photo Placeholder</span>
+      </div>
+      <div class="event-body">
+        <div class="event-date">Sat, May 3, 2026 · 6:30 AM</div>
+        <div class="event-name">High Country Epic — Flagstaff Repeats</div>
+        <p class="event-desc">Three laps of Flagstaff Mountain. Bring your legs, bring your grit, and definitely bring your snacks.</p>
+      </div>
+      <div class="event-footer">
+        <span>📍 Flagstaff Mtn</span>
+        <span>🏔 Advanced</span>
+        <span>~50 mi</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Join -->
+<section class="join section" id="join">
+  <div>
+    <p class="section-eyebrow">Become a Member</p>
+    <h2 class="section-title">Join the<br/><em>Collective.</em></h2>
+    <p class="section-sub">Applications for the 2026 race team and general membership are open. Here's how it works:</p>
+    <div class="join-steps">
+      <div class="join-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Submit Your Application</h4>
+          <p>Tell us about yourself, your riding background, and what RDC means to you.</p>
+        </div>
+      </div>
+      <div class="join-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Join a Group Ride</h4>
+          <p>Come out on a Saturday so we can meet you — and you can meet us. No pressure, all vibes.</p>
+        </div>
+      </div>
+      <div class="join-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Get Your Kit</h4>
+          <p>Once you're in, you'll get access to member merch, sponsor discounts, and the full ride calendar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="join-form">
+    <h3>Apply Now</h3>
+    <p class="form-sub">2026 applications close December 20, 2025. Don't miss your window.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Alex" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Rider" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Riding Level</label>
+      <select>
+        <option value="">Select your level...</option>
+        <option>Beginner — just getting into cycling</option>
+        <option>Intermediate — regular weekend rider</option>
+        <option>Advanced — training &amp; racing</option>
+        <option>Elite — competitive racer</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Interested In</label>
+      <select>
+        <option value="">Select membership type...</option>
+        <option>General Membership</option>
+        <option>Race Team</option>
+        <option>Both</option>
+      </select>
+    </div>
+    <a href="#" class="btn-salmon" style="display:block; text-align:center; margin-top:1rem;">Submit Application</a>
+  </div>
+</section>
+
+<!-- Sponsors -->
+<section class="sponsors section" id="sponsors">
+  <p class="section-eyebrow" style="justify-content:center;">Our Partners</p>
+  <h2 class="section-title" style="text-align:center;">Sponsors &amp; Partners</h2>
+  <p class="section-sub" style="text-align:center; margin: 0 auto 3rem;">We're incredibly grateful to partner with these rad brands. Check the newsletter for member discounts and exclusive offers.</p>
+  <div class="sponsors-grid">
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+    <div class="sponsor-slot">Brand Partner</div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="newsletter">
+  <div>
+    <p class="section-eyebrow">Stay in the Loop</p>
+    <h2 class="section-title">Only rad bike stuff<br/>will come your way!</h2>
+    <p class="section-sub">Event announcements, sponsor drops, ride recaps, and nothing you don't want. Unsubscribe any time.</p>
+  </div>
+  <div>
+    <div class="newsletter-form">
+      <input type="text" placeholder="First Name" />
+      <input type="text" placeholder="Last Name" />
+      <input type="email" placeholder="Email Address" />
+      <button>Sign Up</button>
+    </div>
+    <p class="newsletter-note">No spam, ever. Only rad bike stuff.</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name">Ride or Die Collective</span>
+      <p>Boulder's community-first cycling collective. We ride hard, show up for each other, and never stop chasing the next adventure.</p>
+      <div class="social-row">
+        <a class="social-pill" href="#">Instagram</a>
+        <a class="social-pill" href="#">Facebook</a>
+        <a class="social-pill" href="#">Strava</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Race Team</a></li>
+        <li><a href="#">Merch</a></li>
+        <li><a href="#">Sponsors</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Get Involved</h5>
+      <ul>
+        <li><a href="#">Join the Collective</a></li>
+        <li><a href="#">Volunteer</a></li>
+        <li><a href="#">Become a Sponsor</a></li>
+        <li><a href="#">Host a Ride</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Strava Club</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Ride or Die Collective · Boulder, CO</p>
+    <p><a href="#">Home</a> · <a href="#">Events</a> · <a href="#">RaceTeam</a> · <a href="#">Merch</a> · <a href="#">About</a> · <a href="#">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

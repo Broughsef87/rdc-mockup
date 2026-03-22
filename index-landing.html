@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDC Mockups</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sanchez:ital@0;1&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0d0d;
+      color: #f5f5f5;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #FFAEAE;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Sanchez', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+      margin-bottom: 0.8rem;
+      line-height: 1.1;
+    }
+    .sub {
+      font-size: 1rem;
+      color: #888;
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+    .cards {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: #181818;
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      width: 260px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card:hover { border-color: #FFAEAE; transform: translateY(-3px); }
+    .card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #FFAEAE;
+      margin-bottom: 0.6rem;
+    }
+    .card h2 {
+      font-family: 'Sanchez', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.82rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .card-btn {
+      display: inline-block;
+      background: #FFAEAE;
+      color: #0d0d0d;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+    }
+    .note {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">Ride or Die Collective · Website Mockups</p>
+  <h1>Two Directions.<br/>You Pick.</h1>
+  <p class="sub">A redesign concept for rideordie.org — same great content, elevated design. Two versions for your consideration.</p>
+  <div class="cards">
+    <a class="card" href="index.html">
+      <div class="card-label">Version 1</div>
+      <h2>Dark &amp; Bold</h2>
+      <p>Deep blacks, hot pink accents, and bold display type. Elevated athletic energy.</p>
+      <span class="card-btn">View Mockup →</span>
+    </a>
+    <a class="card" href="index-v2.html">
+      <div class="card-label">Version 2</div>
+      <h2>Original Colors</h2>
+      <p>Your signature salmon pink, Sanchez serif font, clean white layout. Familiar but refined.</p>
+      <span class="card-btn">View Mockup →</span>
+    </a>
+  </div>
+  <p class="note">These are design mockups. All images are placeholders — real photos would replace them in the final build.</p>
+</body>
+</html>
